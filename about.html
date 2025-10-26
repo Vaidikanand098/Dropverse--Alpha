@@ -1,0 +1,61 @@
+<!-- about.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - DropVerse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Center align about section content */
+    .about {
+      text-align: center;
+      max-width: 800px;
+      margin: 4rem auto; /* Center the section itself */
+      padding: 2rem;
+    }
+    .about h2 {
+      margin-bottom: 1.5rem;
+      color: #00ffd1; /* Added for consistency with cart.html */
+      animation: fadeInDown 1s ease-out; /* Animation for heading */
+    }
+    .about p {
+      line-height: 1.6;
+      color: #ccc; /* Lighter text for better contrast */
+      animation: fadeIn 1.5s ease-out; /* Animation for paragraph */
+    }
+
+    /* Keyframe animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>DropVerse</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <section class="section about">
+    <h2>About Us</h2>
+    <p>At DropVerse, we specialize in sourcing trending and useful products from global suppliers. With no inventory hassles and fast shipping, we bring you a seamless shopping experience with top-notch quality and service.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 DropVerse. All rights reserved.</p>
+  </footer>
+</body>
+</html>

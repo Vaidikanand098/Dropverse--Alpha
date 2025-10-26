@@ -1,0 +1,192 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropVerse - Modern Dropshipping</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* --- General Body & Layout (Consider moving to style.css) --- */
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #0f0f0f; /* Dark background for overall site */
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden; /* Prevent horizontal scroll from animations */
+    }
+
+    /* --- Header Module (Consider moving to style.css or _header.css) --- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #0f0f0f;
+      color: #fff;
+      border-bottom: 1px solid #333;
+      position: sticky; /* Sticky header for better navigation */
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    header h2 {
+      color: #00ffd1; /* Neon green accent for logo */
+      margin: 0;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+    nav a {
+      position: relative;
+      margin-left: 2rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      padding: 5px 0;
+    }
+    nav a:hover {
+      color: #00ffd1;
+    }
+    /* Navigation underline animation */
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0%;
+      height: 3px;
+      background-color: #00ffd1;
+      transition: width 0.3s ease-out;
+      border-radius: 2px;
+    }
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    /* --- Hero Section Module (Specific to index.html, potentially _hero.css) --- */
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 90vh; /* Make hero section taller */
+      text-align: center;
+      position: relative;
+      color: #fff;
+      overflow: hidden;
+      /* Background for the hero section */
+      background-image: url('images/hero_background.jpg'); /* Your primary background image */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; /* Parallax effect */
+    }
+
+    /* Animated gradient overlay for depth and glow */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(0, 255, 209, 0.1), rgba(0, 0, 0, 0.7), rgba(0, 255, 209, 0.1));
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite; /* Slow, continuous shift */
+      z-index: 1;
+      opacity: 0.8; /* Slightly less opaque */
+    }
+
+    .hero > div { /* Content container for hero section */
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 900px;
+      background: rgba(15, 15, 15, 0.5); /* Semi-transparent background for text */
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0, 255, 209, 0.2); /* Enhanced glow */
+    }
+
+    .hero h1 {
+      font-size: 3.8rem; /* Slightly larger heading */
+      margin-bottom: 1.5rem;
+      color: #fff;
+      animation: textReveal 1.5s ease-out forwards;
+      line-height: 1.2;
+      text-shadow: 0 0 15px rgba(0, 255, 209, 0.6); /* Text glow */
+    }
+
+    .cta-button {
+      margin-top: 2.5rem;
+      padding: 1.2rem 2.5rem;
+      background-color: #00ffd1;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 255, 209, 0.5); /* Stronger shadow */
+      animation: fadeIn 2s ease-out 1s forwards;
+      opacity: 0;
+    }
+    .cta-button:hover {
+      background-color: #00c9aa;
+      transform: scale(1.08) translateY(-3px); /* Lift and grow slightly */
+      box-shadow: 0 8px 25px rgba(0, 255, 209, 0.8); /* More intense glow */
+    }
+
+    /* --- Keyframe Animations --- */
+    @keyframes textReveal {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* --- Footer Module (Consider moving to style.css or _footer.css) --- */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #0f0f0f;
+      color: #aaa;
+      border-top: 1px solid #333;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>DropVerse</h2>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Your Favorite Products, Shipped Directly From the Source</h1>
+      <a href="products.html"><button class="cta-button">Shop Now</button></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 DropVerse. All rights reserved.</p>
+  </footer>
+</body>
+</html>
